@@ -19,7 +19,7 @@ pip install .
 ```bash
 mcprack-sync-claude configure \
   --url https://mcprack.example.com \
-  --token mcr_your_token_here
+  --token-file ~/.config/mcprack/token
 ```
 
 Settings are stored in `~/.config/mcprack/client.env` (shared with the Cursor and VS Code sync tools).
