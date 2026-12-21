@@ -1,5 +1,7 @@
 mcprack-sync-claude (1.0.0-1) UNRELEASED; urgency=medium
 
+  * Sync the Agent Skills selected in mcprack into ~/.claude/skills (--claude-code);
+    scripts only after "configure --allow-skill-scripts" (vitex#348).
   * Initial release — sync MCP config from mcprack into the local client.
 
  -- Vítězslav Dvořák <info@vitexsoftware.cz>  Mon, 28 Sep 2026 19:55:00 +0200

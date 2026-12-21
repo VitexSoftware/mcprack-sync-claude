@@ -24,3 +24,8 @@ def claude_desktop_config_path() -> Path:
 
 def claude_code_config_path() -> Path:
     return _home() / ".claude.json"
+
+
+def claude_code_skills_dir() -> Path:
+    """Claude Code's personal skills. Claude Desktop has no such directory."""
+    return _home() / ".claude" / "skills"

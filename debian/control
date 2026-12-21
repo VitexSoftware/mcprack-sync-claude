@@ -19,7 +19,7 @@ Architecture: all
 Depends:
  ${misc:Depends},
  ${python3:Depends},
- python3-mcprack-client,
+ python3-mcprack-client (>= 1.6.0),
 Description: keep Claude Desktop MCP config in sync with mcprack
  Fetches the user's selected MCP servers from a mcprack instance and merges
  them into Claude Desktop's claude_desktop_config.json (or Claude Code's

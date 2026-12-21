@@ -4,7 +4,7 @@ import sys
 
 from mcprack_client.cli import run_cli
 
-from .paths import claude_code_config_path, claude_desktop_config_path
+from .paths import claude_code_config_path, claude_code_skills_dir, claude_desktop_config_path
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -22,13 +22,15 @@ def main(argv: list[str] | None = None) -> int:
         prog="mcprack-sync-claude",
         description=(
             "Keep Claude Desktop MCP config in sync with mcprack. "
-            "Pass --claude-code to target ~/.claude.json instead."
+            "Pass --claude-code to target ~/.claude.json and Agent Skills in ~/.claude/skills instead."
         ),
         tool="claude-code" if use_code else "claude-desktop",
         api_client="claude",
         servers_key="mcpServers",
         resolve_config_path=resolve,
         argv=filtered,
+        # Claude Desktop takes skills through its own UI only.
+        resolve_skills_dir=claude_code_skills_dir if use_code else None,
     )
 
 

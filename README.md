@@ -38,6 +38,16 @@ Default target (Linux): `~/.config/Claude/claude_desktop_config.json`
 Only the `mcpServers` key is updated. Other top-level keys (preferences, etc.)
 and local-only servers that were never managed by mcprack are preserved.
 
+## Agent Skills
+
+`sync` also writes the skills you selected in mcprack into `~/.claude/skills`.
+This applies to `--claude-code` only; Claude Desktop takes skills through its own UI.
+A skill directory you made yourself is never overwritten or removed; only the
+skills mcprack put there are. Skip skills with `sync --no-skills`.
+
+Scripts inside skills are programs your agent may run, so they are synced only
+after `mcprack-sync-claude configure --allow-skill-scripts` on that machine.
+
 ## Automatic updates
 
 Enable the systemd user timer:
