@@ -31,6 +31,7 @@ def main(argv: list[str] | None = None) -> int:
         argv=filtered,
         # Claude Desktop takes skills through its own UI only.
         resolve_skills_dir=claude_code_skills_dir if use_code else None,
+        timer_args=("--claude-code",) if use_code else (),
     )
 
 
